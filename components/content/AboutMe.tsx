@@ -162,6 +162,8 @@ export default function AboutMe() {
               <span style={{ color: '#7DD1A6' }}>{"'Kotlin'"}</span>
               <span className="text-white">{', '}</span>
               <span style={{ color: '#7DD1A6' }}>{"'MySQL'"}</span>
+              <span className="text-white">{', '}</span>
+              <span style={{ color: '#7DD1A6' }}>{"'Delphi'"}</span>
               <span className="text-white">{'],' }</span>
               {'\n'}
               <span className="text-white">{'  based: '}</span>
