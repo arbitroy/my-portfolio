@@ -48,7 +48,7 @@ function ProjectCard({
       }}
       whileHover={{ y: -8, scale: 1.015, boxShadow: '0 24px 50px rgba(0,0,0,0.50)' }}
     >
-      {/* Top row: swatch + winner badge */}
+      {/* Top row: swatch + badges */}
       <div className="flex items-start justify-between mb-auto">
         <div
           className="w-11 h-11 rounded-[13px] flex items-center justify-center font-clash font-semibold text-[20px] shrink-0"
@@ -61,14 +61,37 @@ function ProjectCard({
           {project.name[0]}
         </div>
 
-        {project.winner && (
-          <span
-            className="font-mono font-bold text-[11px] px-3 py-1 rounded-full"
-            style={{ background: '#E0B341', color: '#3a2a05' }}
-          >
-            ★ WINNER
-          </span>
-        )}
+        <div className="flex items-center gap-2">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="flex items-center gap-1 font-mono font-bold text-[11px] px-3 py-1 rounded-full"
+              style={{
+                background: 'rgba(255,255,255,0.12)',
+                color: project.color.fg === '#021024' ? '#021024' : '#C1E8FF',
+                border: '1px solid rgba(193,232,255,0.20)',
+                textDecoration: 'none',
+              }}
+            >
+              <span
+                className="w-[6px] h-[6px] rounded-full shrink-0"
+                style={{ background: '#27C93F' }}
+              />
+              Live ↗
+            </a>
+          )}
+          {project.winner && (
+            <span
+              className="font-mono font-bold text-[11px] px-3 py-1 rounded-full"
+              style={{ background: '#E0B341', color: '#3a2a05' }}
+            >
+              ★ WINNER
+            </span>
+          )}
+        </div>
       </div>
 
       {/* Bottom: title, tag, blurb, chips */}

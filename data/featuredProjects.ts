@@ -15,6 +15,7 @@ export interface FeaturedProject {
   span: 2 | 3;
   feature: boolean;
   winner?: boolean;
+  liveUrl?: string;
   color: ProjectColor;
 }
 
@@ -61,6 +62,7 @@ export const featuredProjects: FeaturedProject[] = [
     tech: ['Next.js', 'Payload CMS', 'TypeScript', 'GA4'],
     span: 3,
     feature: true,
+    liveUrl: 'https://www.eprod-solutions.com/',
     color: { bg: CARD, fg: '#fff', accent: LABEL }
   },
   {
@@ -127,6 +129,7 @@ export const featuredProjects: FeaturedProject[] = [
     tech: ['React', 'Node.js', 'Docker'],
     span: 3,
     feature: true,
+    liveUrl: 'https://whoproducedthis.info/',
     color: { bg: 'linear-gradient(150deg,#5483B3,#3a6494)', fg: INK, accent: INK }
   },
   {
