@@ -166,7 +166,7 @@ export const skillGroups = [
   },
   {
     title: 'DATABASE',
-    items: ['MySQL', 'PostgreSQL', 'NestJS + Prisma', 'Schema migration']
+    items: ['MySQL', 'PostgreSQL', 'NestJS + Prisma', 'Schema migration', 'MongoDB', 'Redis', 'Firebase Realtime Database', 'SQLite']
   },
   {
     title: 'MOBILE',
@@ -174,6 +174,6 @@ export const skillGroups = [
   },
   {
     title: 'TOOLING',
-    items: ['Git', 'GitHub', 'Docker', 'Postman', 'Linux', 'Agile / Scrum']
+    items: ['Git', 'GitHub', 'Docker', 'Postman', 'Linux', 'Jira',  'Agile / Scrum']
   }
 ];
