@@ -1,30 +1,21 @@
-'use client';
+interface ShowSkillsProps {
+  skills: string | string[];
+}
 
-import { Badge } from '@mantine/core';
-
-const ShowSkills = ({ skills }: { skills: string | string[] }) => {
-  if (skills instanceof Array) {
-    return (
-      <>
-        {skills.map((skill) => (
-          <Badge
-            key={skill}
-            color="dark"
-            size="lg"
-            radius="xs"
-            variant="filled"
-          >
-            {skill}
-          </Badge>
-        ))}
-      </>
-    );
-  }
-
+const ShowSkills = ({ skills }: ShowSkillsProps) => {
+  const items = Array.isArray(skills) ? skills : [skills];
   return (
-    <Badge color="dark" size="lg" radius="xs" variant="filled">
-      {skills}
-    </Badge>
+    <>
+      {items.map((skill) => (
+        <span
+          key={skill}
+          className="px-3 py-1.5 rounded-[16px] font-sans font-semibold text-[12px] text-chip-text"
+          style={{ background: 'rgba(125,160,202,0.16)' }}
+        >
+          {skill}
+        </span>
+      ))}
+    </>
   );
 };
 

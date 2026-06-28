@@ -1,32 +1,101 @@
-import Image from 'next/image';
-import AnimationContainer from '../utils/AnimationContainer';
+'use client';
 
-const Hero = () => {
+import { motion } from 'framer-motion';
+
+function scrollToSection(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - 64;
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease: [0.34, 1.56, 0.64, 1] }
+});
+
+export default function Hero() {
   return (
-    <div className="w-full flex justify-between flex-col-reverse lg:flex-row items-center">
-      <AnimationContainer customClassName="flex flex-col items-center justify-between lg:items-start p-0 lg:pr-8">
-        <h1 className="font-bold text-3xl lg:text-5xl text-center lg:text-start tracking-tight mb-3 text-white mx-auto lg:mx-0">
-          Austine Ndauwa
-        </h1>
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center overflow-hidden"
+      style={{ padding: '120px 24px 80px' }}
+    >
+      <div className="max-w-[1100px] mx-auto w-full">
+        {/* Eyebrow */}
+        <motion.p
+          {...fadeUp(0)}
+          className="font-mono font-bold text-[12px] text-label uppercase tracking-[4px] mb-6"
+        >
+          Full-Stack Developer · Nairobi, Kenya
+        </motion.p>
 
-        <h2 className="flex items-center gap-2 text-1xl lg:text-1xl text-gray-200 mb-8 mx-auto lg:mx-0">
-          <span className="font-semibold">Software</span>Developer
-        </h2>
-      </AnimationContainer>
+        {/* H1 */}
+        <motion.h1
+          {...fadeUp(0.1)}
+          className="font-clash font-bold text-white"
+          style={{
+            fontSize: 'clamp(54px, 11vw, 128px)',
+            lineHeight: 0.92,
+            letterSpacing: '-4px'
+          }}
+        >
+          Austine
+          <br />
+          Ndauwa
+        </motion.h1>
 
-      <AnimationContainer customClassName="w-[80px] sm:w-[176px] relative mb-6 lg:mb-0">
-        <Image
-          alt="Austine Ndauwa"
-          height={176}
-          width={176}
-          src="/austine.jpg"
-          sizes="30vw"
-          priority
-          className="rounded-[8px] filter grayscale hover:grayscale-0 transition ease"
-        />
-      </AnimationContainer>
-    </div>
+        {/* Lead paragraph */}
+        <motion.p
+          {...fadeUp(0.2)}
+          className="text-pale font-sans leading-[1.6] mt-[26px] max-w-[540px]"
+          style={{ fontSize: 'clamp(17px, 2vw, 21px)' }}
+        >
+          I build production web & mobile apps that handle real money and real
+          data — currently powering an AgriFinTech platform for{' '}
+          <strong className="text-white font-bold">200+ daily users</strong>.
+        </motion.p>
+
+        {/* CTA buttons */}
+        <motion.div
+          {...fadeUp(0.3)}
+          className="flex flex-wrap gap-[14px] mt-[38px]"
+        >
+          <motion.button
+            onClick={() => scrollToSection('work')}
+            className="px-8 py-4 rounded-[34px] text-[15px] font-sans font-bold text-ink bg-pale"
+            style={{ boxShadow: '0 12px 28px rgba(0,0,0,0.35)' }}
+            whileHover={{ scale: 1.06 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+          >
+            See my work →
+          </motion.button>
+
+          <motion.button
+            onClick={() => scrollToSection('contact')}
+            className="px-8 py-4 rounded-[34px] text-[15px] font-sans font-semibold text-pale"
+            style={{ border: '1.5px solid #5483B3' }}
+            whileHover={{
+              scale: 1.06,
+              background: 'rgba(125,160,202,0.12)'
+            }}
+            transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+          >
+            Get in touch
+          </motion.button>
+        </motion.div>
+
+        {/* Scroll hint */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2 }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 font-mono font-bold text-[11px] text-label uppercase tracking-[2px] animate-bob select-none"
+        >
+          Scroll ↓
+        </motion.p>
+      </div>
+    </section>
   );
-};
-
-export default Hero;
+}

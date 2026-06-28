@@ -1,127 +1,106 @@
-import AnimationContainer from '../utils/AnimationContainer';
+'use client';
 
-const ContactMe = () => {
+import { motion } from 'framer-motion';
+
+export default function ContactMe() {
   return (
-    <AnimationContainer customClassName="w-full">
-      <h2
-        className="font-bold text-2xl md:text-2xl tracking-tight mb-8 text-white text-center lg:text-start"
-        id="contact"
-      >
-        Contact me
-      </h2>
+    <section id="contact" style={{ padding: '90px 24px 120px' }}>
+      <div className="max-w-[1100px] mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.34, 1.56, 0.64, 1] }}
+          className="relative text-center overflow-hidden rounded-[40px]"
+          style={{
+            background: 'linear-gradient(135deg,#0a3a73,#021024)',
+            border: '1px solid rgba(193,232,255,0.16)',
+            padding: '72px 40px'
+          }}
+        >
+          {/* Morphing blobs */}
+          <div
+            className="absolute -top-24 -left-24 w-[200px] h-[200px] animate-blobMorph pointer-events-none"
+            style={{ background: '#5483B3', opacity: 0.4 }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute -bottom-24 -right-24 w-[240px] h-[240px] animate-blobMorph-slow pointer-events-none"
+            style={{ background: '#C1E8FF', opacity: 0.12 }}
+            aria-hidden="true"
+          />
 
-      <div className="w-full flex justify-between items-center flex-col mx-auto max-w-screen-xl">
-        <div className="w-full flex justify-between items-center flex-col lg:flex-row gap-6 mb-10">
-          {/* <a href='mailto:jeanrdev@gmail.com' target='_blank' rel='noreferrer' className='w-full'> */}
-          <div className="w-full rounded border border-gray-800 hover:border-gray-900 bg-[#080809] p-4 shadow-sm hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] sm:p-6 transition ease">
-            <h6 className="font-bold text-1xl tracking-tight text-white text-start">
-              Email
-            </h6>
-            <p className="text-base mt-2 text-gray-400">
-              austinndauwa@gmail.com
+          {/* Content */}
+          <div className="relative z-10">
+            <p className="font-mono font-bold text-[12px] text-label uppercase tracking-[4px] mb-4">
+              05 / Say Hello
             </p>
-          </div>
-          {/* </a> */}
-
-          {/* <a href='https://walink.co/2369d5' target='_blank' rel='noreferrer' className='w-full'> */}
-          <div className="w-full rounded border border-gray-800 hover:border-gray-900 bg-[#080809] p-4 shadow-sm hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] sm:p-6 transition ease">
-            <h6 className="font-bold text-1xl tracking-tight text-white text-start">
-              Phone
-            </h6>
-            <p className="text-base mt-2 text-gray-400">+254 0111643286</p>
-          </div>
-          {/* </a> */}
-        </div>
-
-        <div className="w-full flex justify-center items-center flex-col">
-          <form
-            action="https://formspree.io/f/xdorkorr"
-            method="POST"
-            className="w-full space-y-4"
-          >
-            <div>
-              <label className="sr-only" htmlFor="name">
-                Name
-              </label>
-              <input
-                className="w-full rounded p-3 text-base outline-none border text-white bg-black border-gray-900 focus:border-gray-800 transition ease"
-                placeholder="Name"
-                type="text"
-                id="name"
-                name="name"
-                required
-              />
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 lg:gap-8 sm:grid-cols-2">
-              <div>
-                <label className="sr-only" htmlFor="email">
-                  Email
-                </label>
-                <input
-                  className="w-full rounded p-3 text-base outline-none border text-white bg-black border-gray-900 focus:border-gray-800 transition ease"
-                  placeholder="Email"
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="sr-only" htmlFor="phone">
-                  Phone
-                </label>
-                <input
-                  className="w-full rounded p-3 text-base outline-none border text-white bg-black border-gray-900 focus:border-gray-800 transition ease"
-                  placeholder="Phone"
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  required
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="sr-only" htmlFor="message">
-                Message
-              </label>
-              <textarea
-                className="w-full h-32 rounded p-3 text-base outline-none border text-white bg-black border-gray-900 focus:border-gray-800 transition ease"
-                placeholder="Message"
-                id="message"
-                name="message"
-                required
-              ></textarea>
-            </div>
-
-            <button
-              type="submit"
-              className="flex items-center justify-center rounded px-5 py-3 text-white bg-black hover:bg-gray-900 shadow-sm transition ease mx-auto"
+            <h2
+              className="font-clash font-semibold text-white mb-5"
+              style={{
+                fontSize: 'clamp(34px, 5vw, 60px)',
+                lineHeight: 1.02,
+                letterSpacing: '-1.5px'
+              }}
             >
-              <span className="font-medium text-base">Send</span>
+              Let&apos;s build
+              <br />
+              something good.
+            </h2>
+            <p
+              className="font-sans text-[17px] text-pale mx-auto mb-8"
+              style={{ maxWidth: '440px' }}
+            >
+              Open to full-stack roles & freelance work. The fastest way to
+              reach me:
+            </p>
 
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="ml-3 h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
+            <div className="flex flex-wrap justify-center gap-[14px]">
+              <motion.a
+                href="mailto:austinndauwa@gmail.com"
+                className="px-6 py-4 rounded-[34px] font-sans font-bold text-[15px] text-ink bg-pale"
+                style={{ boxShadow: '0 12px 28px rgba(0,0,0,0.35)' }}
+                whileHover={{ scale: 1.06 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 18 }}
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M14 5l7 7m0 0l-7 7m7-7H3"
-                />
-              </svg>
-            </button>
-          </form>
-        </div>
-      </div>
-    </AnimationContainer>
-  );
-};
+                austinndauwa@gmail.com
+              </motion.a>
 
-export default ContactMe;
+              <motion.a
+                href="tel:+254111643286"
+                className="px-6 py-4 rounded-[34px] font-sans font-semibold text-[15px] text-pale"
+                style={{
+                  background: 'rgba(255,255,255,0.10)',
+                  border: '1.5px solid rgba(193,232,255,0.30)'
+                }}
+                whileHover={{ scale: 1.06 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+              >
+                +254 111 643286
+              </motion.a>
+
+              <motion.a
+                href="/resume.pdf"
+                download
+                className="px-6 py-4 rounded-[34px] font-sans font-semibold text-[15px] text-pale"
+                style={{
+                  background: 'rgba(255,255,255,0.10)',
+                  border: '1.5px solid rgba(193,232,255,0.30)'
+                }}
+                whileHover={{ scale: 1.06 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+              >
+                Download Résumé
+              </motion.a>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Footer line */}
+        <p className="text-center font-mono font-medium text-[13px] text-label mt-10">
+          © 2026 Austine Ndauwa · designed & built from scratch
+        </p>
+      </div>
+    </section>
+  );
+}

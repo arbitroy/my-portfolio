@@ -1,49 +1,55 @@
 import '../../styles/globals.css';
-import clsx from 'clsx';
-import local from 'next/font/local';
+import type { Metadata } from 'next';
 import Header from '@/components/ui/Header';
-import Footer from '@/components/ui/Footer';
-import Head from '../head';
-import FlareCursor from '@/components/ui/FlareCursor';
+import LayeredBackdrop from '@/components/ui/LayeredBackdrop';
 
-const graphik = local({
-  src: [
-    {
-      path: '../../public/fonts/Graphik-Regular.ttf',
-      weight: '400',
-      style: 'normal'
-    },
-    {
-      path: '../../public/fonts/Graphik-Medium.ttf',
-      weight: '600',
-      style: 'bold'
-    }
-  ],
-  variable: '--font-graphik',
-  display: 'swap'
-});
+export const metadata: Metadata = {
+  title: 'Austine Ndauwa — Full-Stack Developer',
+  description:
+    'Full-stack developer building production web & mobile apps that handle real money and real data. Currently powering an AgriFinTech platform for 200+ daily users.',
+  keywords:
+    'Austine Ndauwa, full-stack developer, React, Next.js, Node.js, Kotlin, Nairobi, Kenya, portfolio',
+  openGraph: {
+    title: 'Austine Ndauwa — Full-Stack Developer',
+    description:
+      'Full-stack developer building production web & mobile apps that handle real money and real data.',
+    type: 'website',
+    siteName: 'Austine Ndauwa'
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@Arbitroy',
+    title: 'Austine Ndauwa — Full-Stack Developer'
+  }
+};
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <html
-      lang="en"
-      className={clsx(
-        'text-black bg-white dark:text-white dark:bg-[#111010]',
-        graphik.variable
-      )}
-    >
-      <Head />
-
-      <body className="bg-[#080809] transition ease">
+    <html lang="en">
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        {/* Clash Display + General Sans from Fontshare */}
+        <link
+          href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600,700&display=swap"
+          rel="stylesheet"
+        />
+        {/* Space Mono from Google Fonts */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="bg-ink text-white antialiased">
+        <LayeredBackdrop />
         <Header />
-
-        <main className="flex flex-col justify-center items-center mx-auto">
-          <FlareCursor />
-
-          {children}
-        </main>
-
-        <Footer />
+        <main className="relative z-0">{children}</main>
       </body>
     </html>
   );

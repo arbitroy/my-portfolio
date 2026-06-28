@@ -1,6 +1,5 @@
-import CurrentTimeLineExp, {
-  calculateDuration
-} from '../content/CurrentTimeLineExp';
+import CurrentTimeLineExp from '../content/CurrentTimeLineExp';
+import { calculateDuration } from '@/utils/calculateDuration';
 import AnimationContainer from '../utils/AnimationContainer';
 import SectionContainer from '../utils/SectionContainer';
 import ShowSkills from '../utils/ShowSkills';

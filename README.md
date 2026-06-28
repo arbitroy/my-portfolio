@@ -1,89 +1,92 @@
-![40shots_so](https://github.com/jeandv/my-next-portfolio/assets/90219458/da737d03-e841-4ce0-a9e3-e5f187073412)
+# Austine Ndauwa — Portfolio
 
-⚡My new portfolio with Blog using Next.js 13 + TypeScript, Tailwind CSS and Sanity CMS⚡
+Personal portfolio for **Austine Ndauwa**, full-stack developer based in Nairobi, Kenya. Built from scratch with a dark-navy bento aesthetic, springy Framer Motion animations, and a floating pill nav with scroll-spy.
 
-I'm a passionate developer with +2 year of work experience in JavaScript/TypeScript, I'm a lover of page design or other things and whenever I can I try to learn new technologies since I discovered programming at 16 years old. I love what I do and I help others with what I can.
-
-I also use in web, mobile and desktop development Next.js, Angular, Ionic and Electron, to add I also have experience working in Backend with Node and in the UX design part with Figma always implementing good practices in prototyping and coding, clean architecture, SOLID principles, pixel perfect and agile methodologies for example such as the SCRUM framework.
-
-I am currently learning the way to be a DevOps, the reason why I am interested in this area is to know something different from programming and at the same time very useful in the present and in the future, in short I take it as an investment in myself in case I have a job that requires this skill.
+Live at → **[austine-portfolio.vercel.app](https://austine-portfolio.vercel.app)**
 
 ---
 
-## Autor 🤠
+## Design
 
-· Email: jeanrdev@gmail.com <br>
-· [CV](https://rxresu.me/jeandv/cv-jean-rondon) <br>
-· [Portfolio](https://jeandv.vercel.app) <br>
-· [LinkedIn](https://linkedin.com/in/jeandv) <br>
-· [GitHub](https://github.com/jeandv) <br>
-· [Whatsapp](https://walink.co/2369d5)
+The redesign follows the spec in [`design_handoff_portfolio_redesign/README.md`](design_handoff_portfolio_redesign/README.md):
 
-## Website URL 👁‍🗨
-
-✔ Here! -> [jeandv.vercel.app](https://jeandv.vercel.app)
-
-## Used tech tools 🛠️
-
-· Tailwind CSS <br>
-· Framer Motion <br>
-· Mantine <br>
-· TypeScript <br>
-· Next.js <br>
-· Sanity <br>
-
-## Used dev tools 🛠️
-
-· ESlint <br>
-· Postcss <br>
-· Prettier <br>
-
-## Instalation 💻
-
-✔ Follow the steps in: "Getting Started" 👇
-
-## Contact 📧
-
-✔ If you want to contact me you can write me to jeanrdev@gmail.com or to my [LinkedIn](https://www.linkedin.com/in/jeandv/) for inquiries or you can also talk to me by [Whatsapp](https://walink.co/2369d5)
+- **Layered backdrop** — fixed SVG with wavy topo bands anchored to the bottom-left, front bands drift subtly with CSS animation
+- **Floating pill nav** — backdrop-blur capsule, scroll-spy highlights the active section via IntersectionObserver
+- **Hero** — oversized Clash Display type, no decorative blobs
+- **About bento** — bio card (photo, stat tiles) + terminal `whoami.ts` card side by side
+- **Work bento** — 6-column grid, feature cards span 3 / smaller span 2; click any card to open a springy project modal
+- **Skills bento** — auto-fit group cards with hoverable skill chips
+- **Experience timeline** — vertical line with colored dots, cert cards
+- **Contact** — gradient panel with morphing blobs, direct email / phone / résumé links
 
 ---
 
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+## Stack
 
-## Getting Started
+| Layer | Tech |
+|---|---|
+| Framework | Next.js 14 (App Router) |
+| Styling | Tailwind CSS 3 |
+| Animation | Framer Motion 11 |
+| Language | TypeScript 5 |
+| Fonts | Clash Display + General Sans (Fontshare) · Space Mono (Google) |
+| Images | `next/image` |
 
-First, run the development server:
+---
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm run lint    # ESLint
+npm run format  # Prettier
+```
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+---
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```
+app/(user)/          # App Router layout + pages (home, about, projects, blog)
+components/
+  content/           # Section content (Hero, AboutMe, FavProjects, ContactMe, …)
+  sections/          # Page-level compositions (HomeSection, SkillsBento, …)
+  ui/                # Shared UI (Header, LayeredBackdrop, ProjectModal, …)
+  utils/             # AnimationContainer, ShowSkills, SectionContainer, …
+data/
+  featuredProjects.ts  # Featured project data + skill groups
+hooks/
+  useActiveSection.ts  # IntersectionObserver scroll-spy
+  useGitHubProjects.ts # GitHub API project fetch (projects page)
+utils/
+  calculateDuration.ts # Pure date utility (shared server + client)
+public/
+  austine.jpg        # Profile photo
+  resume.pdf         # Résumé (add your PDF here)
+  fonts/             # Local Graphik fallback
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Assets to add
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Two files need to be placed in `public/` before deploying:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+| File | Purpose |
+|---|---|
+| `public/resume.pdf` | Résumé download linked from nav + contact section |
+| `public/austine.jpg` | Profile photo (already present) |
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contact
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-"# my-portfolio"
+**Austine Ndauwa**
+[austinndauwa@gmail.com](mailto:austinndauwa@gmail.com) · [LinkedIn](https://www.linkedin.com/in/austine-ndauwa-waweru/) · [GitHub](https://github.com/arbitroy)
