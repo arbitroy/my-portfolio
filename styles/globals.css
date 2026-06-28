@@ -23,17 +23,7 @@ body {
   color: #c1e8ff;
 }
 
-/* Keyframes needed by inline styles (SVG backdrop, terminal cursor) */
-@keyframes bgdrift {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
+/* Keyframes needed by inline styles (terminal cursor) */
 @keyframes blink {
   0%,
   49% {
