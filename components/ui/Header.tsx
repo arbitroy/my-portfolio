@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { useActiveSection } from '@/hooks/useActiveSection';
+import KayakGame from '@/components/ui/KayakGame';
 
 const NAV_ITEMS = [
   { label: 'Home', id: 'home' },
@@ -27,6 +28,20 @@ export default function Header() {
   const isHome = pathname === '/';
   const activeSection = useActiveSection(SECTION_IDS);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [gameOpen, setGameOpen] = useState(false);
+  const brandFocused = useRef(false);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Enter' && e.shiftKey && brandFocused.current) {
+        e.preventDefault();
+        // phones excluded — require at least tablet width
+        if (window.innerWidth >= 768) setGameOpen(true);
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   function handleNavClick(id: string) {
     if (isHome) {
@@ -52,8 +67,13 @@ export default function Header() {
         {/* Brand */}
         <button
           onClick={() => handleNavClick('home')}
+          onFocus={() => { brandFocused.current = true; }}
+          onBlur={() => { brandFocused.current = false; }}
+          onMouseEnter={() => { brandFocused.current = true; }}
+          onMouseLeave={() => { brandFocused.current = false; }}
           className="flex items-center gap-2 shrink-0 pl-2"
           aria-label="Scroll to top"
+          title="Shift+Enter for a surprise"
         >
           <div
             className="w-[34px] h-[34px] rounded-[11px] flex items-center justify-center text-white text-[13px] font-clash font-bold shrink-0"
@@ -168,6 +188,8 @@ export default function Header() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {gameOpen && <KayakGame onClose={() => setGameOpen(false)} />}
     </header>
   );
 }
