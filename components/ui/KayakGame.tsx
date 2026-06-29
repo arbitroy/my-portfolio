@@ -39,13 +39,13 @@ const C = {
 } as const;
 
 const PIXEL        = 4;
-const LANE_COUNT   = 5;
+const LANE_COUNT   = 7;
 const KAYAK_W      = 38;
 const KAYAK_H      = 24;
 const OBSTACLE_W   = 48;
 const OBSTACLE_H   = 32;
-const INITIAL_SPEED = 3.5;
-const SPEED_INC    = 0.0004;
+const INITIAL_SPEED = 6.5;
+const SPEED_INC    = 0.0012;
 
 interface Dim { w: number; h: number; laneW: number }
 interface Obstacle {
@@ -312,13 +312,13 @@ export default function KayakGame({ onClose }: Props) {
     score:       0,
     best:        0,
     speed:       INITIAL_SPEED,
-    playerLane:  2,
+    playerLane:  3,
     playerX:     0,
     targetX:     0,
     bobT:        0,
     waterOffset: 0,
     obstacles:   [] as Obstacle[],
-    nextSpawn:   80,
+    nextSpawn:   45,
     raf:         0,
     frame:       0
   });
@@ -326,14 +326,21 @@ export default function KayakGame({ onClose }: Props) {
   const spawnObstacle = useCallback(() => {
     const { laneW } = dimRef.current;
     const s = stateRef.current;
-    const lane = Math.floor(Math.random() * LANE_COUNT);
-    const type: 'rock' | 'log' = Math.random() < 0.55 ? 'rock' : 'log';
-    s.obstacles.push({
-      lane,
-      x: lane * laneW + (laneW - OBSTACLE_W) / 2,
-      y: -OBSTACLE_H - 4,
-      type
-    });
+    const count = Math.random() < 0.15 ? 3 : Math.random() < 0.45 ? 2 : 1;
+    const usedLanes = new Set<number>();
+    for (let n = 0; n < count; n++) {
+      const available = Array.from({ length: LANE_COUNT }, (_, idx) => idx).filter(l => !usedLanes.has(l));
+      if (available.length === 0) break;
+      const lane = available[Math.floor(Math.random() * available.length)];
+      usedLanes.add(lane);
+      const type: 'rock' | 'log' = Math.random() < 0.55 ? 'rock' : 'log';
+      s.obstacles.push({
+        lane,
+        x: lane * laneW + (laneW - OBSTACLE_W) / 2,
+        y: -OBSTACLE_H - 4,
+        type
+      });
+    }
   }, []);
 
   const restart = useCallback(() => {
@@ -343,11 +350,11 @@ export default function KayakGame({ onClose }: Props) {
     s.dead        = false;
     s.score       = 0;
     s.speed       = INITIAL_SPEED;
-    s.playerLane  = 2;
-    s.playerX     = (2 + 0.5) * laneW;
+    s.playerLane  = 3;
+    s.playerX     = (3 + 0.5) * laneW;
     s.targetX     = s.playerX;
     s.obstacles   = [];
-    s.nextSpawn   = 80;
+    s.nextSpawn   = 45;
     s.frame       = 0;
     s.waterOffset = 0;
     s.bobT        = 0;
@@ -385,7 +392,7 @@ export default function KayakGame({ onClose }: Props) {
 
     applySize();
     const { laneW } = dimRef.current;
-    s.playerX = (2 + 0.5) * laneW;
+    s.playerX = (3 + 0.5) * laneW;
     s.targetX = s.playerX;
 
     function drawHUD(w: number) {
@@ -455,14 +462,14 @@ export default function KayakGame({ onClose }: Props) {
       s.score       += s.speed * 0.05;
       s.speed        = INITIAL_SPEED + s.frame * SPEED_INC;
       s.waterOffset += s.speed * 1.1;
-      s.bobT        += 0.08;
+      s.bobT        += 0.13;
 
-      s.playerX += (s.targetX - s.playerX) * 0.18;
+      s.playerX += (s.targetX - s.playerX) * 0.20;
 
       s.nextSpawn--;
       if (s.nextSpawn <= 0) {
         spawnObstacle();
-        s.nextSpawn = Math.max(42, 96 - s.frame * 0.04);
+        s.nextSpawn = Math.max(18, 55 - s.frame * 0.07);
       }
 
       for (const o of s.obstacles) o.y += s.speed;
