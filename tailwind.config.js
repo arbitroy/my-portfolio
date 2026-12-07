@@ -32,8 +32,8 @@ module.exports = {
       },
       fontFamily: {
         clash: ['"Clash Display"', 'sans-serif'],
-        sans: ['"General Sans"', 'var(--font-graphik)', 'sans-serif'],
-        mono: ['"Space Mono"', 'monospace']
+        sans: ['var(--font-open-sans)', '"Open Sans"', 'sans-serif'],
+        mono: ['var(--font-space-mono)', '"Space Mono"', 'monospace']
       },
       boxShadow: {
         card: '0 14px 36px rgba(0,0,0,0.32)',

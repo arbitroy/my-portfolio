@@ -35,21 +35,22 @@ export default function LayeredBackdrop() {
     window.addEventListener('scroll', onScroll, { passive: true });
 
     const tick = (now: number) => {
-      const t = (now - startTime) / 1000;
+      if (!document.hidden) {
+        const t = (now - startTime) / 1000;
 
-      // target decays quickly; pressure chases it slowly (lerp = interpolation)
-      target *= 0.88;
-      pressure += (target - pressure) * 0.07;
+        // target decays quickly; pressure chases it slowly (lerp = interpolation)
+        target *= 0.88;
+        pressure += (target - pressure) * 0.07;
 
-      groupRefs.current.forEach((el, i) => {
-        if (!el) return;
-        const { idleAmp, freq, phase, extendFactor } = LAYERS[i];
-        // idle: oscillates from 1.0 to 1+idleAmp (never shrinks below rest)
-        const idle = idleAmp * (0.5 + 0.5 * Math.sin(t * freq + phase));
-        const scaleY = 1 + idle + pressure * extendFactor;
-        // Scale from y=900 (bottom anchor) so waves grow upward, base stays fixed
-        el.setAttribute('transform', `translate(0,900) scale(1,${scaleY.toFixed(4)}) translate(0,-900)`);
-      });
+        groupRefs.current.forEach((el, i) => {
+          if (!el) return;
+          const { idleAmp, freq, phase, extendFactor } = LAYERS[i];
+          // idle: oscillates from 1.0 to 1+idleAmp (never shrinks below rest)
+          const idle = idleAmp * (0.5 + 0.5 * Math.sin(t * freq + phase));
+          const scaleY = 1 + idle + pressure * extendFactor;
+          el.style.transform = `scaleY(${scaleY.toFixed(4)})`;
+        });
+      }
 
       rafId = requestAnimationFrame(tick);
     };
@@ -81,7 +82,11 @@ export default function LayeredBackdrop() {
       >
         <rect width="1440" height="900" fill="#021024" />
         {LAYERS.map((layer, i) => (
-          <g key={i} ref={el => { groupRefs.current[i] = el; }}>
+          <g
+            key={i}
+            ref={el => { groupRefs.current[i] = el; }}
+            style={{ transformOrigin: '0px 900px', willChange: 'transform' }}
+          >
             <path fill={layer.fill} d={layer.d} />
           </g>
         ))}

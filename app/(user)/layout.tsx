@@ -1,7 +1,22 @@
 import '../../styles/globals.css';
 import type { Metadata } from 'next';
+import { Open_Sans, Space_Mono } from 'next/font/google';
 import Header from '@/components/ui/Header';
 import LayeredBackdrop from '@/components/ui/LayeredBackdrop';
+
+const openSans = Open_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-open-sans',
+  display: 'swap'
+});
+
+const spaceMono = Space_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-space-mono',
+  display: 'swap'
+});
 
 export const metadata: Metadata = {
   title: 'Austine Ndauwa — Full-Stack Developer',
@@ -25,28 +40,17 @@ export const metadata: Metadata = {
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <html lang="en">
+    <html lang="en" className={`${openSans.variable} ${spaceMono.variable}`}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        {/* Clash Display from Fontshare */}
         <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        {/* Clash Display + General Sans from Fontshare */}
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600,700&display=swap"
-          rel="stylesheet"
-        />
-        {/* Space Mono from Google Fonts */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+          href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="bg-ink text-white antialiased">
+      <body className="bg-ink text-white font-sans antialiased">
         <LayeredBackdrop />
         <Header />
         <main className="relative z-0">{children}</main>

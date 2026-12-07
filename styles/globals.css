@@ -10,6 +10,7 @@ body {
 body {
   background: #021024;
   color: #fff;
+  font-family: var(--font-open-sans), 'Open Sans', sans-serif;
 }
 
 *,

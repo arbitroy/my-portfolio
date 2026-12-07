@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import KayakGame from '@/components/ui/KayakGame';
 
@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { label: 'About', id: 'about' },
   { label: 'Work', id: 'work' },
   { label: 'Skills', id: 'skills' },
+  { label: 'Blog', id: 'blog' },
   { label: 'Contact', id: 'contact' }
 ] as const;
 
@@ -25,6 +26,7 @@ function scrollToSection(id: string) {
 
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const isHome = pathname === '/';
   const activeSection = useActiveSection(SECTION_IDS);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -47,7 +49,7 @@ export default function Header() {
     if (isHome) {
       scrollToSection(id);
     } else {
-      window.location.href = `/#${id}`;
+      router.push(`/#${id}`);
     }
     setMobileOpen(false);
   }
@@ -65,46 +67,64 @@ export default function Header() {
         }}
       >
         {/* Brand */}
-        <button
+        <motion.button
           onClick={() => handleNavClick('home')}
           onFocus={() => { brandFocused.current = true; }}
           onBlur={() => { brandFocused.current = false; }}
           onMouseEnter={() => { brandFocused.current = true; }}
           onMouseLeave={() => { brandFocused.current = false; }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.93 }}
+          transition={{ type: 'spring', stiffness: 450, damping: 22 }}
           className="flex items-center gap-2 shrink-0 pl-2"
           aria-label="Scroll to top"
           title="Shift+Enter for a surprise"
         >
-          <div
+          <motion.div
+            whileHover={{ rotate: [-3, 3, 0] }}
+            transition={{ duration: 0.35 }}
             className="w-[34px] h-[34px] rounded-[11px] flex items-center justify-center text-white text-[13px] font-clash font-bold shrink-0"
-            style={{ background: 'linear-gradient(135deg,#7DA0CA,#0a3a73)' }}
+            style={{
+              background: 'linear-gradient(135deg,#7DA0CA,#0a3a73)',
+              boxShadow: '0 3px 0 #020e22'
+            }}
           >
             AN
-          </div>
+          </motion.div>
           <span className="text-white text-[15px] font-clash font-bold hidden sm:block">
             Austine
           </span>
-        </button>
+        </motion.button>
 
         {/* Desktop nav pills */}
         <div className="hidden md:flex items-center gap-1 flex-1 justify-center">
           {NAV_ITEMS.map(({ label, id }) => {
-            const isActive = isHome && activeSection === id;
+            const isBlogRoute = id === 'blog' && pathname?.startsWith('/blog');
+            const isActive = (isHome && activeSection === id) || isBlogRoute;
             return (
               <motion.button
                 key={id}
                 onClick={() => handleNavClick(id)}
-                className="px-4 py-[9px] rounded-[30px] text-[14px] font-sans font-semibold whitespace-nowrap transition-colors"
-                animate={{
-                  background: isActive ? '#5483B3' : 'transparent',
-                  color: isActive ? '#ffffff' : '#C1E8FF',
-                  boxShadow: isActive
-                    ? '0 6px 16px rgba(84,131,179,0.4)'
-                    : 'none'
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.93, y: 1 }}
+                transition={{ type: 'spring', stiffness: 450, damping: 24 }}
+                className="relative px-4 py-[9px] rounded-[30px] text-[14px] font-sans font-semibold whitespace-nowrap transition-colors"
+                style={{
+                  color: isActive ? '#ffffff' : '#C1E8FF'
                 }}
-                transition={{ type: 'spring', stiffness: 350, damping: 30 }}
               >
-                {label}
+                {isActive && (
+                  <motion.span
+                    layoutId="headerActivePill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+                    className="absolute inset-0 rounded-[30px]"
+                    style={{
+                      background: '#5483B3',
+                      boxShadow: '0 3px 0 #0a3a73, 0 6px 16px rgba(84,131,179,0.4)'
+                    }}
+                  />
+                )}
+                <span className="relative z-10">{label}</span>
               </motion.button>
             );
           })}
@@ -119,10 +139,15 @@ export default function Header() {
             style={{
               background: '#C1E8FF',
               color: '#021024',
-              boxShadow: '0 12px 28px rgba(0,0,0,0.35)'
+              boxShadow: '0 4px 0 #7DA0CA, 0 12px 28px rgba(0,0,0,0.35)'
             }}
-            whileHover={{ scale: 1.06 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+            whileHover={{ y: -2, scale: 1.05 }}
+            whileTap={{
+              y: 3,
+              scale: 0.96,
+              boxShadow: '0 1px 0 #7DA0CA, 0 4px 10px rgba(0,0,0,0.25)'
+            }}
+            transition={{ type: 'spring', stiffness: 460, damping: 22 }}
           >
             Résumé
           </motion.a>

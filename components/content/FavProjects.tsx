@@ -47,6 +47,7 @@ function ProjectCard({
         delay: index * 0.07
       }}
       whileHover={{ y: -8, scale: 1.015, boxShadow: '0 24px 50px rgba(0,0,0,0.50)' }}
+      whileTap={{ y: -2, scale: 0.98 }}
     >
       {/* Top row: swatch + badges */}
       <div className="flex items-start justify-between mb-auto">

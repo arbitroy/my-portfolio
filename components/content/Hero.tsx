@@ -65,9 +65,18 @@ export default function Hero() {
           <motion.button
             onClick={() => scrollToSection('work')}
             className="px-8 py-4 rounded-[34px] text-[15px] font-sans font-bold text-ink bg-pale"
-            style={{ boxShadow: '0 12px 28px rgba(0,0,0,0.35)' }}
-            whileHover={{ scale: 1.06 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+            style={{ boxShadow: '0 5px 0 #7DA0CA, 0 12px 28px rgba(0,0,0,0.35)' }}
+            whileHover={{
+              y: -2,
+              scale: 1.04,
+              boxShadow: '0 7px 0 #7DA0CA, 0 18px 34px rgba(0,0,0,0.42)'
+            }}
+            whileTap={{
+              y: 4,
+              scale: 0.96,
+              boxShadow: '0 1px 0 #7DA0CA, 0 4px 10px rgba(0,0,0,0.25)'
+            }}
+            transition={{ type: 'spring', stiffness: 460, damping: 22 }}
           >
             See my work →
           </motion.button>
@@ -75,12 +84,23 @@ export default function Hero() {
           <motion.button
             onClick={() => scrollToSection('contact')}
             className="px-8 py-4 rounded-[34px] text-[15px] font-sans font-semibold text-pale"
-            style={{ border: '1.5px solid #5483B3' }}
-            whileHover={{
-              scale: 1.06,
-              background: 'rgba(125,160,202,0.12)'
+            style={{
+              border: '1.5px solid #5483B3',
+              background: 'rgba(6, 34, 74, 0.55)',
+              boxShadow: '0 5px 0 #0a3a73'
             }}
-            transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+            whileHover={{
+              y: -2,
+              scale: 1.04,
+              background: 'rgba(125,160,202,0.16)',
+              boxShadow: '0 7px 0 #0a3a73'
+            }}
+            whileTap={{
+              y: 4,
+              scale: 0.96,
+              boxShadow: '0 1px 0 #0a3a73'
+            }}
+            transition={{ type: 'spring', stiffness: 460, damping: 22 }}
           >
             Get in touch
           </motion.button>

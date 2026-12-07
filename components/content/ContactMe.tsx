@@ -33,7 +33,7 @@ export default function ContactMe() {
           {/* Content */}
           <div className="relative z-10">
             <p className="font-mono font-bold text-[12px] text-label uppercase tracking-[4px] mb-4">
-              05 / Say Hello
+              06 / Say Hello
             </p>
             <h2
               className="font-clash font-semibold text-white mb-5"
@@ -59,9 +59,18 @@ export default function ContactMe() {
               <motion.a
                 href="mailto:austinndauwa@gmail.com"
                 className="px-6 py-4 rounded-[34px] font-sans font-bold text-[15px] text-ink bg-pale"
-                style={{ boxShadow: '0 12px 28px rgba(0,0,0,0.35)' }}
-                whileHover={{ scale: 1.06 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+                style={{ boxShadow: '0 5px 0 #7DA0CA, 0 12px 28px rgba(0,0,0,0.35)' }}
+                whileHover={{
+                  y: -2,
+                  scale: 1.04,
+                  boxShadow: '0 7px 0 #7DA0CA, 0 16px 34px rgba(0,0,0,0.42)'
+                }}
+                whileTap={{
+                  y: 4,
+                  scale: 0.96,
+                  boxShadow: '0 1px 0 #7DA0CA, 0 4px 10px rgba(0,0,0,0.25)'
+                }}
+                transition={{ type: 'spring', stiffness: 460, damping: 22 }}
               >
                 austinndauwa@gmail.com
               </motion.a>
@@ -71,10 +80,12 @@ export default function ContactMe() {
                 className="px-6 py-4 rounded-[34px] font-sans font-semibold text-[15px] text-pale"
                 style={{
                   background: 'rgba(255,255,255,0.10)',
-                  border: '1.5px solid rgba(193,232,255,0.30)'
+                  border: '1.5px solid rgba(193,232,255,0.30)',
+                  boxShadow: '0 5px 0 rgba(2,16,36,0.75)'
                 }}
-                whileHover={{ scale: 1.06 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+                whileHover={{ y: -2, scale: 1.04, boxShadow: '0 7px 0 rgba(2,16,36,0.85)' }}
+                whileTap={{ y: 4, scale: 0.96, boxShadow: '0 1px 0 rgba(2,16,36,0.75)' }}
+                transition={{ type: 'spring', stiffness: 460, damping: 22 }}
               >
                 +254 111 643286
               </motion.a>
@@ -85,10 +96,12 @@ export default function ContactMe() {
                 className="px-6 py-4 rounded-[34px] font-sans font-semibold text-[15px] text-pale"
                 style={{
                   background: 'rgba(255,255,255,0.10)',
-                  border: '1.5px solid rgba(193,232,255,0.30)'
+                  border: '1.5px solid rgba(193,232,255,0.30)',
+                  boxShadow: '0 5px 0 rgba(2,16,36,0.75)'
                 }}
-                whileHover={{ scale: 1.06 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+                whileHover={{ y: -2, scale: 1.04, boxShadow: '0 7px 0 rgba(2,16,36,0.85)' }}
+                whileTap={{ y: 4, scale: 0.96, boxShadow: '0 1px 0 rgba(2,16,36,0.75)' }}
+                transition={{ type: 'spring', stiffness: 460, damping: 22 }}
               >
                 Download Résumé
               </motion.a>

@@ -87,12 +87,16 @@ export default function AboutMe() {
             {/* Stat tiles */}
             <div className="grid grid-cols-4 gap-[10px]">
               {STAT_TILES.map(({ value, label, color }) => (
-                <div
+                <motion.div
                   key={label}
-                  className="rounded-[14px] flex flex-col items-center gap-1"
+                  whileHover={{ y: -4, scale: 1.05, rotate: [-1, 1, 0] }}
+                  whileTap={{ y: 2, scale: 0.94 }}
+                  transition={{ type: 'spring', stiffness: 460, damping: 20 }}
+                  className="rounded-[14px] flex flex-col items-center gap-1 cursor-default select-none"
                   style={{
                     background: '#04173a',
-                    border: '1px solid rgba(193,232,255,0.12)',
+                    border: '1px solid rgba(193,232,255,0.14)',
+                    boxShadow: '0 4px 0 #020e22',
                     padding: '14px 8px'
                   }}
                 >
@@ -105,7 +109,7 @@ export default function AboutMe() {
                   <span className="font-sans font-medium text-[10px] text-label text-center leading-tight">
                     {label}
                   </span>
-                </div>
+                </motion.div>
               ))}
             </div>
           </motion.div>

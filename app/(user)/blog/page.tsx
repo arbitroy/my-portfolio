@@ -1,15 +1,12 @@
-import SectionContainer from '@/components/utils/SectionContainer';
-import TitleSectionPageContainer from '@/components/utils/TitleSectionPageContainer';
+import type { Metadata } from 'next';
+import BlogFeed from '@/components/blog/BlogFeed';
 
-const Blog = () => (
-  <SectionContainer>
-    <div
-      className="w-full flex flex-col items-center gap-6"
-      style={{ height: '100vh' }}
-    >
-      <TitleSectionPageContainer title="Coming soon..." />
-    </div>
-  </SectionContainer>
-);
+export const metadata: Metadata = {
+  title: 'Blog & Rants — Austine Ndauwa',
+  description:
+    'Unfiltered thoughts, essays, and late-night rants about life, tech, and the world.'
+};
 
-export default Blog;
+export default function BlogPage() {
+  return <BlogFeed />;
+}
