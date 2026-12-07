@@ -10,6 +10,7 @@ import {
   DuoAnchor,
   DuoSpiceMeter
 } from '@/components/ui/DuoMotions';
+import { FireIcon } from '@phosphor-icons/react';
 
 export default function BlogFeed() {
   const [topic, setTopic] = useState<'All' | BlogTopic>('All');
@@ -53,7 +54,7 @@ export default function BlogFeed() {
               color: '#E0B341'
             }}
           >
-            <span>🔥</span>
+            <span><FireIcon size={32} /></span>
             <span>{blogPosts.length} rants logged</span>
           </motion.div>
         </motion.div>

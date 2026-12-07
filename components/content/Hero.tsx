@@ -1,5 +1,6 @@
 'use client';
 
+import { ArrowDownIcon, ArrowRightIcon } from '@phosphor-icons/react';
 import { motion } from 'framer-motion';
 
 function scrollToSection(id: string) {
@@ -64,7 +65,7 @@ export default function Hero() {
         >
           <motion.button
             onClick={() => scrollToSection('work')}
-            className="px-8 py-4 rounded-[34px] text-[15px] font-sans font-bold text-ink bg-pale"
+            className="px-8 py-4 rounded-[34px] text-[15px] font-sans font-bold text-ink bg-pale flex items-center gap-1.5"
             style={{ boxShadow: '0 5px 0 #7DA0CA, 0 12px 28px rgba(0,0,0,0.35)' }}
             whileHover={{
               y: -2,
@@ -78,7 +79,7 @@ export default function Hero() {
             }}
             transition={{ type: 'spring', stiffness: 460, damping: 22 }}
           >
-            See my work →
+            See my work <ArrowRightIcon size={16} />
           </motion.button>
 
           <motion.button
@@ -111,9 +112,9 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 font-mono font-bold text-[11px] text-label uppercase tracking-[2px] animate-bob select-none"
+          className=" flex items-center gap-1.5 absolute bottom-8 left-1/2 -translate-x-1/2 font-mono font-bold text-[11px] text-label uppercase tracking-[2px] animate-bob select-none"
         >
-          Scroll ↓
+          Scroll <ArrowDownIcon size={16}/>
         </motion.p>
       </div>
     </section>

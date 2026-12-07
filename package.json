@@ -13,6 +13,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "classnames": "^2.5.1",
     "clsx": "^2.1.1",
     "framer-motion": "^11.11.0",

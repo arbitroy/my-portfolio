@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { SparkleIcon, FireIcon, LightningIcon } from '@phosphor-icons/react';
 
 export const DUO_SPRING = {
   type: 'spring' as const,
@@ -183,9 +184,9 @@ export function DuoSpiceMeter({ level }: { level: 1 | 2 | 3 }) {
 }
 
 const REACTIONS = [
-  { id: 'real', label: 'So real', icon: '✦', color: '#7DD1A6' },
-  { id: 'hot', label: 'Hot take', icon: '🔥', color: '#E0B341' },
-  { id: 'brain', label: 'Felt that', icon: '⚡', color: '#C1E8FF' }
+  { id: 'real', label: 'So real', icon: SparkleIcon, color: '#7DD1A6' },
+  { id: 'hot', label: 'Hot take', icon: FireIcon, color: '#E0B341' },
+  { id: 'brain', label: 'Felt that', icon: LightningIcon, color: '#C1E8FF' }
 ] as const;
 
 type ReactionId = (typeof REACTIONS)[number]['id'];
@@ -256,7 +257,7 @@ export function DuoReactionBar({ slug }: { slug: string }) {
 
   return (
     <div className="relative flex flex-wrap items-center gap-3">
-      {REACTIONS.map(({ id, label, icon, color }) => {
+      {REACTIONS.map(({ id, label, icon: Icon, color }) => {
         const active = picked[id];
         return (
           <motion.button
@@ -283,10 +284,14 @@ export function DuoReactionBar({ slug }: { slug: string }) {
             transition={DUO_SPRING}
           >
             <motion.span
-              animate={active ? { rotate: [0, -14, 14, 0], scale: [1, 1.3, 1] } : {}}
+              className="inline-flex"
+              style={{ color }}
+              animate={
+                active ? { rotate: [0, -14, 14, 0], scale: [1, 1.3, 1] } : {}
+              }
               transition={{ duration: 0.35 }}
             >
-              {icon}
+              <Icon size={16} weight={active ? 'fill' : 'bold'} />
             </motion.span>
             <span>{label}</span>
             <motion.span

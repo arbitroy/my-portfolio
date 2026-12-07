@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { blogPosts, BLOG_TOPICS, type BlogPost, type BlogTopic } from '@/data/blogPosts';
 import { DUO_EASE, DUO_SPRING, DuoAnchor, DuoSpiceMeter } from '@/components/ui/DuoMotions';
+import { ArrowRightIcon } from '@phosphor-icons/react';
 
 const RantCard = forwardRef<HTMLDivElement, { post: BlogPost; index: number }>(
   function RantCard({ post, index }, ref) {
@@ -65,8 +66,8 @@ const RantCard = forwardRef<HTMLDivElement, { post: BlogPost; index: number }>(
           <span className="font-mono text-[11px] text-label">
             {post.date} · {post.readTime}
           </span>
-          <span className="font-sans font-bold text-[13px] text-pale group-hover:translate-x-1 transition-transform">
-            Read rant →
+          <span className="flex items-center gap-1.5 font-sans font-bold text-[13px] text-pale group-hover:translate-x-1 transition-transform">
+            Read rant <ArrowRightIcon size={16}/>
           </span>
         </div>
       </Link>
@@ -103,8 +104,8 @@ export default function BlogSection() {
             </h2>
           </div>
 
-          <DuoAnchor href="/blog" variant="pale" className="px-6 py-3.5 text-[14px] self-start">
-            All rants ({blogPosts.length}) →
+          <DuoAnchor href="/blog" variant="pale" className="px-6 py-3.5 text-[14px] self-start flex items-center gap-1.5">
+            All rants ({blogPosts.length}) <ArrowRightIcon size={16}/>
           </DuoAnchor>
         </div>
 

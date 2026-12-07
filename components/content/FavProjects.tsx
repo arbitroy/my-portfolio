@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { featuredProjects, type FeaturedProject } from '@/data/featuredProjects';
 import ProjectModal from '@/components/ui/ProjectModal';
+import { ArrowDownRightIcon, ArrowUpRightIcon } from '@phosphor-icons/react';
 
 function ProjectCard({
   project,
@@ -78,10 +79,10 @@ function ProjectCard({
               }}
             >
               <span
-                className="w-[6px] h-[6px] rounded-full shrink-0"
+                className="flex items-center gap-1.5 w-[6px] h-[6px] rounded-full shrink-0"
                 style={{ background: '#27C93F' }}
               />
-              Live ↗
+              Live <ArrowUpRightIcon size={16}/>
             </a>
           )}
           {project.winner && (
@@ -159,8 +160,8 @@ export default function FavProjects() {
               Seven things I'm proud of.
             </h2>
           </div>
-          <p className="font-sans text-[14px] text-label self-end pb-1">
-            Tap any card to open ↘
+          <p className="flex items-center gap-1.5 font-sans text-[14px] text-label self-end pb-1">
+            Tap any card to open <ArrowDownRightIcon size={16}/>
           </p>
         </div>
 
