@@ -24,17 +24,39 @@ export default function Hero() {
       style={{ padding: '120px 24px 80px' }}
     >
       <div className="max-w-[1100px] mx-auto w-full">
+        {/* Interactive status pill */}
+        <motion.div
+          initial={{ opacity: 0, y: 12, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 22 }}
+          whileHover={{ scale: 1.05, y: -2 }}
+          whileTap={{ scale: 0.95 }}
+          className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full mb-5 cursor-default select-none"
+          style={{
+            background: 'rgba(6, 34, 74, 0.85)',
+            border: '1px solid rgba(193, 232, 255, 0.18)',
+            boxShadow: '0 4px 0 #020e22'
+          }}
+        >
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-term-green opacity-75" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-term-green" />
+          </span>
+          <span className="font-mono font-bold text-[11px] text-pale uppercase tracking-[2px]">
+            Open to opportunities · 3+ yrs shipping
+          </span>
+        </motion.div>
+
         {/* Eyebrow */}
         <motion.p
-          {...fadeUp(0)}
-          className="font-mono font-bold text-[12px] text-label uppercase tracking-[4px] mb-6"
+          {...fadeUp(0.05)}
+          className="font-mono font-bold text-[12px] text-label uppercase tracking-[4px] mb-5"
         >
-          Full-Stack Developer · Nairobi, Kenya
+          Full-Stack Software Engineer · Nairobi, Kenya
         </motion.p>
 
         {/* H1 */}
-        <motion.h1
-          {...fadeUp(0.1)}
+        <h1
           className="font-clash font-bold text-white"
           style={{
             fontSize: 'clamp(54px, 11vw, 128px)',
@@ -42,20 +64,34 @@ export default function Hero() {
             letterSpacing: '-4px'
           }}
         >
-          Austine
-          <br />
-          Ndauwa
-        </motion.h1>
+          <motion.span
+            className="block"
+            initial={{ opacity: 0, y: 28, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.34, 1.56, 0.64, 1] }}
+          >
+            Austine
+          </motion.span>
+          <motion.span
+            className="block"
+            initial={{ opacity: 0, y: 28, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.55, delay: 0.2, ease: [0.34, 1.56, 0.64, 1] }}
+          >
+            Ndauwa
+          </motion.span>
+        </h1>
 
         {/* Lead paragraph */}
         <motion.p
-          {...fadeUp(0.2)}
-          className="text-pale font-sans leading-[1.6] mt-[26px] max-w-[540px]"
+          {...fadeUp(0.28)}
+          className="text-pale font-sans leading-[1.6] mt-[26px] max-w-[580px]"
           style={{ fontSize: 'clamp(17px, 2vw, 21px)' }}
         >
-          I build production web & mobile apps that handle real money and real
-          data — currently powering an AgriFinTech platform for{' '}
-          <strong className="text-white font-bold">200+ daily users</strong>.
+          I build production web, mobile, and desktop apps that handle real
+          money and real data — powering an AgriFinTech platform for{' '}
+          <strong className="text-white font-bold">200+ farmers</strong> across
+          African supply chains.
         </motion.p>
 
         {/* CTA buttons */}

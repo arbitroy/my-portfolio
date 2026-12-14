@@ -1,14 +1,50 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { animate, motion, useInView } from 'framer-motion';
 import Image from 'next/image';
 
 const STAT_TILES = [
-  { value: '3+', label: 'yrs exp', color: '#C1E8FF' },
-  { value: '200+', label: 'users', color: '#C1E8FF' },
-  { value: '194', label: 'tables', color: '#C1E8FF' },
-  { value: '1st', label: 'hack win', color: '#E0B341' }
+  { target: 3, suffix: '+', label: 'yrs exp', color: '#C1E8FF' },
+  { target: 200, suffix: '+', label: 'farmers', color: '#C1E8FF' },
+  { target: 194, suffix: '', label: 'tables', color: '#C1E8FF' },
+  { target: 1, suffix: 'st', label: 'hack win', color: '#E0B341' }
 ];
+
+function AnimatedStatValue({
+  target,
+  suffix,
+  color
+}: {
+  target: number;
+  suffix: string;
+  color: string;
+}) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const inView = useInView(ref, { once: true, amount: 0.5 });
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const controls = animate(0, target, {
+      duration: target > 50 ? 1.1 : 0.7,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (latest) => setDisplay(Math.round(latest))
+    });
+    return () => controls.stop();
+  }, [inView, target]);
+
+  return (
+    <span
+      ref={ref}
+      className="font-clash font-semibold text-[22px] leading-none"
+      style={{ color }}
+    >
+      {display}
+      {suffix}
+    </span>
+  );
+}
 
 const cardVariant = (delay = 0) => ({
   initial: { opacity: 0, y: 16 },
@@ -73,25 +109,36 @@ export default function AboutMe() {
 
             {/* About paragraphs */}
             <p className="font-sans text-[16px] leading-[1.7] text-pale">
-              I'm a full-stack developer at{' '}
+              I&apos;m a full-stack software developer at{' '}
               <strong className="text-white">eProd Solutions</strong>, an
-              agri-tech platform serving farmers across Kenyan counties. My work
-              spans React & Next.js up front, REST APIs, payments and compliance
-              on the back, and Kotlin apps on mobile.
+              agri-tech cooperative platform serving farmers across multiple
+              African countries. My work spans React, Next.js &amp; Payload CMS
+              up front, REST APIs, Pesapal, Stanbic &amp; I&amp;M bank APIs, and
+              KRA eTIMS compliance on the back, plus Kotlin apps on mobile.
             </p>
             <p className="font-sans text-[16px] leading-[1.7] text-muted">
-              It's fintech-grade and API-heavy — live transactions and real
-              farmer data — so correctness and security come first.
+              I also maintain and extend eProd&apos;s flagship Delphi / Object
+              Pascal desktop platform on a 194-table MySQL production database —
+              porting legacy payment workflows to REST, fixing FastMM4 memory
+              leaks, and tuning production queries.
             </p>
 
             {/* Stat tiles */}
             <div className="grid grid-cols-4 gap-[10px]">
-              {STAT_TILES.map(({ value, label, color }) => (
+              {STAT_TILES.map(({ target, suffix, label, color }, idx) => (
                 <motion.div
                   key={label}
-                  whileHover={{ y: -4, scale: 1.05, rotate: [-1, 1, 0] }}
+                  initial={{ opacity: 0, y: 12, scale: 0.92 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    type: 'spring',
+                    stiffness: 460,
+                    damping: 20,
+                    delay: idx * 0.06
+                  }}
+                  whileHover={{ y: -4, scale: 1.06, rotate: [-1, 1, 0] }}
                   whileTap={{ y: 2, scale: 0.94 }}
-                  transition={{ type: 'spring', stiffness: 460, damping: 20 }}
                   className="rounded-[14px] flex flex-col items-center gap-1 cursor-default select-none"
                   style={{
                     background: '#04173a',
@@ -100,12 +147,11 @@ export default function AboutMe() {
                     padding: '14px 8px'
                   }}
                 >
-                  <span
-                    className="font-clash font-semibold text-[22px] leading-none"
-                    style={{ color }}
-                  >
-                    {value}
-                  </span>
+                  <AnimatedStatValue
+                    target={target}
+                    suffix={suffix}
+                    color={color}
+                  />
                   <span className="font-sans font-medium text-[10px] text-label text-center leading-tight">
                     {label}
                   </span>

@@ -37,9 +37,9 @@ export const featuredProjects: FeaturedProject[] = [
       'The REST backend powering an AgriFinTech cooperative platform for 200+ daily users.',
     points: [
       'License management, mobile device sync & Pesapal payment processing',
-      'SMS delivery via Host Pinnacle',
-      'Migrating legacy Delphi desktop payment logic server-side (ProcessCollection / TUriArray patterns)',
-      'MySQL optimization & indexing on the 194-table production schema'
+      'SMS delivery via Host Pinnacle & Africa’s Talking',
+      'Ported bank payments, group collection & collection-payment workflows from legacy Delphi desktop to REST',
+      'MySQL query optimization & indexing on the 194-table production schema'
     ],
     tech: ['Node.js', 'REST', 'Pesapal', 'MySQL'],
     span: 3,
@@ -55,15 +55,34 @@ export const featuredProjects: FeaturedProject[] = [
       'Migrated eProd’s content site off WordPress onto a self-owned Next.js + Payload stack.',
     points: [
       'Restructured the content model around Lexical rich text',
-      'Team collection + Open Graph metadata',
-      'CTA email flow via self-hosted SMTP / Mailhog',
-      'Lead-management dashboard with GA4 tracking'
+      'Rebuilt team management pages & Open Graph metadata',
+      'Self-hosted SMTP email flow & role-based auth workflows',
+      'English/French i18n (React Intl) for francophone African markets + GA4 tracking'
     ],
-    tech: ['Next.js', 'Payload CMS', 'TypeScript', 'GA4'],
+    tech: ['Next.js', 'Payload CMS', 'TypeScript', 'React Intl', 'GA4'],
     span: 3,
     feature: true,
     liveUrl: 'https://www.eprod-solutions.com/',
     color: { bg: CARD, fg: '#fff', accent: LABEL }
+  },
+  {
+    id: 'eprod-desktop',
+    name: 'eProd Desktop & Bank APIs',
+    tag: 'Delphi · Fintech',
+    short:
+      'Flagship Delphi / Object Pascal cooperative platform on a 194-table MySQL production database.',
+    blurb:
+      'System of record for cooperative operations (farmer registration, produce collection, payments, consent, receipts) across multiple African countries.',
+    points: [
+      'Stanbic Bank Kenya & I&M Bank payment provider classes (OAuth token flow, balance enquiry, account & mobile-money B2C)',
+      'Diagnosed FastMM4 memory leaks & double-free access violations via deep cloning and destructor ownership fixes',
+      'Resolved MySQL 8.0 compatibility issues & fixed production MySQL backup batch scripts',
+      'Bluetooth thermal-printer receipt formatting + consent-management & digital-signature workflow fixes'
+    ],
+    tech: ['Delphi', 'MySQL 8', 'Stanbic API', 'I&M API', 'FastMM4'],
+    span: 2,
+    feature: false,
+    color: { bg: CARD, fg: '#fff', accent: PALE }
   },
   {
     id: 'etims',
@@ -72,11 +91,11 @@ export const featuredProjects: FeaturedProject[] = [
     blurb:
       'Reverse-invoicing integration so eProd meets Kenya’s e-invoicing requirements.',
     points: [
-      'OSCU device registration, invoice signing & sandbox submission',
-      'Postman collections for the integration flows',
-      'Resolved integrator authorization issues'
+      'Built eTIMS API class for item registration (saveItem) wired into the produce registration form',
+      'OSCU reverse invoicing (token-based consent flow, integrator authorization) & invoice signing',
+      'Filtered KRA code tables to farm-relevant units + Postman integration collections'
     ],
-    tech: ['OSCU', 'eTIMS', 'Postman'],
+    tech: ['OSCU', 'eTIMS', 'Delphi', 'Postman'],
     span: 2,
     feature: false,
     color: { bg: CARD, fg: '#fff', accent: MID }
@@ -157,23 +176,71 @@ export const featuredProjects: FeaturedProject[] = [
 
 export const skillGroups = [
   {
-    title: 'FRONTEND',
-    items: ['React', 'Next.js', 'TypeScript', 'JavaScript ES6+', 'HTML5', 'CSS3', 'Tailwind', 'Payload CMS']
+    title: 'FRONTEND & UI',
+    items: [
+      'React',
+      'Next.js',
+      'TypeScript',
+      'JavaScript (ES6+)',
+      'Tailwind CSS',
+      'Payload CMS',
+      'Mapbox GL',
+      'i18n (React Intl)',
+      'Accessibility'
+    ]
   },
   {
-    title: 'BACKEND & API',
-    items: ['REST APIs', 'Node.js', 'Spring Boot', 'Pesapal', 'KRA eTIMS', 'SMS APIs']
+    title: 'BACKEND & APIS',
+    items: [
+      'REST APIs',
+      'Node.js',
+      'Spring Boot (Java)',
+      'Pesapal SDK',
+      'Bank APIs (I&M, Stanbic)',
+      'KRA eTIMS',
+      'SMS (Host Pinnacle, Africa’s Talking)'
+    ]
+  },
+  {
+    title: 'LEGACY & DESKTOP',
+    items: [
+      'Delphi / Object Pascal',
+      'Desktop-to-REST Migration',
+      'FastMM4 Debugging',
+      'MySQL 8 Compatibility',
+      'Bluetooth Thermal Printing'
+    ]
   },
   {
     title: 'DATABASE',
-    items: ['MySQL', 'PostgreSQL', 'NestJS + Prisma', 'Schema migration', 'MongoDB', 'Redis', 'Firebase Realtime Database', 'SQLite']
+    items: [
+      'MySQL Optimization',
+      'Schema Migration',
+      'PostgreSQL / PostGIS',
+      'NestJS + Prisma',
+      'MongoDB',
+      'Redis',
+      'SQLite'
+    ]
   },
   {
     title: 'MOBILE',
-    items: ['Kotlin', 'Jetpack Compose', 'Wear OS', 'Firebase']
+    items: [
+      'Android / Kotlin',
+      'Jetpack Compose',
+      'Offline-First',
+      'Wear OS',
+      'Firebase'
+    ]
   },
   {
     title: 'TOOLING',
-    items: ['Git', 'GitHub', 'Docker', 'Postman', 'Linux', 'Jira',  'Agile / Scrum']
+    items: [
+      'Git & GitHub',
+      'Docker',
+      'Postman',
+      'Linux',
+      'Agile / Scrum'
+    ]
   }
 ];

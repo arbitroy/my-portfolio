@@ -52,16 +52,19 @@ function ProjectCard({
     >
       {/* Top row: swatch + badges */}
       <div className="flex items-start justify-between mb-auto">
-        <div
+        <motion.div
+          whileHover={{ rotate: [-6, 6, 0], scale: 1.1 }}
+          transition={{ type: 'spring', stiffness: 460, damping: 18 }}
           className="w-11 h-11 rounded-[13px] flex items-center justify-center font-clash font-semibold text-[20px] shrink-0"
           style={{
             background: project.color.accent,
             color:
-              project.color.fg === '#021024' ? '#fff' : '#021024'
+              project.color.fg === '#021024' ? '#fff' : '#021024',
+            boxShadow: '0 3px 0 rgba(2,16,36,0.45)'
           }}
         >
           {project.name[0]}
-        </div>
+        </motion.div>
 
         <div className="flex items-center gap-2">
           {project.liveUrl && (

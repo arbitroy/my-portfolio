@@ -57,9 +57,12 @@ export default function SkillsBento() {
 
               {/* Skill chips */}
               <div className="flex flex-wrap gap-2">
-                {items.map((skill) => (
+                {items.map((skill, chipIdx) => (
                   <motion.span
                     key={skill}
+                    initial={{ opacity: 0, scale: 0.84, y: 8 }}
+                    whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                    viewport={{ once: true }}
                     whileHover={{
                       scale: 1.09,
                       y: -2,
@@ -67,7 +70,12 @@ export default function SkillsBento() {
                       background: 'rgba(125,160,202,0.32)'
                     }}
                     whileTap={{ scale: 0.92, y: 1 }}
-                    transition={{ type: 'spring', stiffness: 460, damping: 20 }}
+                    transition={{
+                      type: 'spring',
+                      stiffness: 460,
+                      damping: 20,
+                      delay: i * 0.04 + chipIdx * 0.025
+                    }}
                     className="px-[14px] py-2 rounded-[20px] font-sans font-semibold text-[13px] text-chip-text cursor-default select-none"
                     style={{
                       background: 'rgba(125,160,202,0.16)',
