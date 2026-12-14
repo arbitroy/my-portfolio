@@ -88,7 +88,7 @@ function TimelineEntry({
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}
         transition={{ type: 'spring', stiffness: 460, damping: 18 }}
-        className="absolute left-0 top-[5px] w-5 h-5 rounded-full -translate-x-[9px]"
+        className="absolute left-[-8.5px] top-[5px] w-5 h-5 rounded-full"
         style={{
           background: dotColor,
           boxShadow: '0 0 0 5px #021024'
@@ -153,7 +153,7 @@ export default function CurrentTimeLineExp() {
         </h2>
 
         {/* Timeline */}
-        <div className="relative pl-[2px]">
+        <div className="relative">
           {/* Animated spine */}
           <motion.div
             initial={{ scaleY: 0 }}
