@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname, useRouter } from 'next/navigation';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import KayakGame from '@/components/ui/KayakGame';
+import BrandLogo from '@/components/ui/BrandLogo';
 
 const NAV_ITEMS = [
   { label: 'Home', id: 'home' },
@@ -73,27 +74,14 @@ export default function Header() {
           onBlur={() => { brandFocused.current = false; }}
           onMouseEnter={() => { brandFocused.current = true; }}
           onMouseLeave={() => { brandFocused.current = false; }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.93 }}
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.95 }}
           transition={{ type: 'spring', stiffness: 450, damping: 22 }}
-          className="flex items-center gap-2 shrink-0 pl-2"
+          className="flex items-center shrink-0 pl-1.5 pr-1"
           aria-label="Scroll to top"
           title="Shift+Enter for a surprise"
         >
-          <motion.div
-            whileHover={{ rotate: [-3, 3, 0] }}
-            transition={{ duration: 0.35 }}
-            className="w-[34px] h-[34px] rounded-[11px] flex items-center justify-center text-white text-[13px] font-clash font-bold shrink-0"
-            style={{
-              background: 'linear-gradient(135deg,#7DA0CA,#0a3a73)',
-              boxShadow: '0 3px 0 #020e22'
-            }}
-          >
-            AN
-          </motion.div>
-          <span className="text-white text-[15px] font-clash font-bold hidden sm:block">
-            Austine
-          </span>
+          <BrandLogo />
         </motion.button>
 
         {/* Desktop nav pills */}
