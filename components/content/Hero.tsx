@@ -123,13 +123,13 @@ export default function Hero() {
             className="px-8 py-4 rounded-[34px] text-[15px] font-sans font-semibold text-pale"
             style={{
               border: '1.5px solid #5483B3',
-              background: 'rgba(6, 34, 74, 0.55)',
+              backgroundColor: 'rgba(6, 34, 74, 0.55)',
               boxShadow: '0 5px 0 #0a3a73'
             }}
             whileHover={{
               y: -2,
               scale: 1.04,
-              background: 'rgba(125,160,202,0.16)',
+              backgroundColor: 'rgba(125,160,202,0.16)',
               boxShadow: '0 7px 0 #0a3a73'
             }}
             whileTap={{

@@ -29,6 +29,26 @@ const CARD = '#06224a';
 
 export const featuredProjects: FeaturedProject[] = [
   {
+    id: 'kenya-rain-engine',
+    name: 'Kenya Rain Engine',
+    tag: 'Climate · Simulator',
+    short:
+      'Interactive simulator of how Kenya’s forests, winds and the Biotic Pump pull ocean rain inland.',
+    blurb:
+      'An interactive climate-literacy simulator and advocacy tool that shows how Kenya’s highland forests act as a living atmospheric engine — condensing Indian Ocean monsoon winds into inland rainfall.',
+    points: [
+      'Water Tower canopy slider (5%–100%) shows real-time shifts in moisture pull, inland rainfall and river flow stability',
+      'Monsoon regime switcher (Long Rains / Short Rains) and a 10,000 BP “Green Turkana” era mode',
+      'Dryland agroforestry corridor toggle for Machakos, Kitui, Laikipia and Samburu',
+      'D3-geo vegetation and biome map with an activist toolkit and shareable campaign snapshots'
+    ],
+    tech: ['Next.js', 'TypeScript', 'D3-geo', 'Three.js'],
+    span: 3,
+    feature: true,
+    liveUrl: 'https://kenya-rain-engine.vercel.app/',
+    color: { bg: 'linear-gradient(150deg,#1c6b52,#0c4035)', fg: '#fff', accent: TERM_GREEN }
+  },
+  {
     id: 'eprod-rest',
     name: 'eProd REST Server',
     tag: 'Backend · ongoing',

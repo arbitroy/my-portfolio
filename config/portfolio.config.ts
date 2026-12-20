@@ -31,7 +31,13 @@ export const portfolioConfig: PortfolioConfig = {
       'private-notes'
     ],
     includeForked: false,
-    featuredRepos: ['myusiki', 'lunar_explorer', 'FashionFushion', 'Play4Good'],
+    featuredRepos: [
+      'myusiki',
+      'lunar_explorer',
+      'FashionFushion',
+      'Play4Good',
+      'kenya-rain-engine'
+    ],
     maxRepos: 50
   },
   projects: {
@@ -94,6 +100,14 @@ export const portfolioConfig: PortfolioConfig = {
         category: 'electron - vite - react',
         repo: 'https://github.com/arbitroy/Tabata-timer',
         link: 'https://github.com/arbitroy/Tabata-timer'
+      },
+      {
+        id: '8',
+        title: 'Kenya Rain Engine',
+        des: 'Interactive simulator showing how Kenya’s forests, winds, and the Biotic Pump pull Indian Ocean monsoon rain inland.',
+        category: 'nextjs - typescript - threejs - d3-geo',
+        repo: 'https://github.com/arbitroy/kenya-rain-engine',
+        link: 'https://kenya-rain-engine.vercel.app/'
       }
     ]
   },

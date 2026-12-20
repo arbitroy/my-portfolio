@@ -67,7 +67,7 @@ export default function SkillsBento() {
                       scale: 1.09,
                       y: -2,
                       rotate: [-1.5, 1.5, 0],
-                      background: 'rgba(125,160,202,0.32)'
+                      backgroundColor: 'rgba(125,160,202,0.32)'
                     }}
                     whileTap={{ scale: 0.92, y: 1 }}
                     transition={{
@@ -78,7 +78,7 @@ export default function SkillsBento() {
                     }}
                     className="px-[14px] py-2 rounded-[20px] font-sans font-semibold text-[13px] text-chip-text cursor-default select-none"
                     style={{
-                      background: 'rgba(125,160,202,0.16)',
+                      backgroundColor: 'rgba(125,160,202,0.16)',
                       boxShadow: '0 3px 0 rgba(2,16,36,0.55)'
                     }}
                   >

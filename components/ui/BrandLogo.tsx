@@ -35,13 +35,7 @@ export default function BrandLogo() {
           <motion.path
             d="M0 24 C8 20, 14 28, 22 23 C28 19, 32 24, 36 22 L36 36 L0 36 Z"
             fill="url(#logoWaveGrad)"
-            animate={{
-              d: [
-                'M0 24 C8 20, 14 28, 22 23 C28 19, 32 24, 36 22 L36 36 L0 36 Z',
-                'M0 22 C8 26, 15 19, 23 24 C29 27, 32 21, 36 24 L36 36 L0 36 Z',
-                'M0 24 C8 20, 14 28, 22 23 C28 19, 32 24, 36 22 L36 36 L0 36 Z'
-              ]
-            }}
+            animate={{ opacity: [0.75, 1, 0.75] }}
             transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
           />
           {/* Geometric stylized A + N monogram */}

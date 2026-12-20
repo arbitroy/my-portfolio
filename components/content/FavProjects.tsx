@@ -160,7 +160,7 @@ export default function FavProjects() {
                 letterSpacing: '-1.5px'
               }}
             >
-              Seven things I'm proud of.
+              Nine things I'm proud of.
             </h2>
           </div>
           <p className="flex items-center gap-1.5 font-sans text-[14px] text-label self-end pb-1">
