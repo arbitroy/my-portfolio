@@ -169,25 +169,49 @@ export default function ProjectModal({ project, onClose }: Props) {
                 ))}
               </div>
 
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-mono font-bold text-[13px] uppercase tracking-[1.5px] px-5 py-3 rounded-[12px]"
-                  style={{
-                    background: 'rgba(193,232,255,0.10)',
-                    color: '#C1E8FF',
-                    border: '1px solid rgba(193,232,255,0.20)',
-                    textDecoration: 'none',
-                  }}
-                >
-                  <span
-                    className="w-[7px] h-[7px] rounded-full shrink-0"
-                    style={{ background: '#27C93F' }}
-                  />
-                  Open live site ↗
-                </a>
+              {(project.liveUrl || project.repoUrl) && (
+                <div className="flex flex-wrap gap-3">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 font-mono font-bold text-[13px] uppercase tracking-[1.5px] px-5 py-3 rounded-[12px]"
+                      style={{
+                        background: 'rgba(193,232,255,0.10)',
+                        color: '#C1E8FF',
+                        border: '1px solid rgba(193,232,255,0.20)',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <span
+                        className="w-[7px] h-[7px] rounded-full shrink-0"
+                        style={{ background: '#27C93F' }}
+                      />
+                      Open live site ↗
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 font-mono font-bold text-[13px] uppercase tracking-[1.5px] px-5 py-3 rounded-[12px]"
+                      style={{
+                        background: 'rgba(193,232,255,0.10)',
+                        color: '#C1E8FF',
+                        border: '1px solid rgba(193,232,255,0.20)',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <span
+                        className="w-[7px] h-[7px] rounded-full shrink-0"
+                        style={{ background: '#7DA0CA' }}
+                      />
+                      View source ↗
+                    </a>
+                  )}
+                </div>
               )}
             </div>
           </motion.div>

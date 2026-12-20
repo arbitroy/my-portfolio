@@ -16,6 +16,7 @@ export interface FeaturedProject {
   feature: boolean;
   winner?: boolean;
   liveUrl?: string;
+  repoUrl?: string;
   color: ProjectColor;
 }
 
@@ -46,6 +47,7 @@ export const featuredProjects: FeaturedProject[] = [
     span: 3,
     feature: true,
     liveUrl: 'https://kenya-rain-engine.vercel.app/',
+    repoUrl: 'https://github.com/arbitroy/kenya-rain-engine',
     color: { bg: 'linear-gradient(150deg,#1c6b52,#0c4035)', fg: '#fff', accent: TERM_GREEN }
   },
   {
@@ -133,6 +135,7 @@ export const featuredProjects: FeaturedProject[] = [
       'Server backend; explored Kubernetes / AWS ECS deployment'
     ],
     tech: ['Kotlin', 'Compose', 'Wear OS', 'Hilt'],
+    repoUrl: 'https://github.com/arbitroy/SafeWalk',
     span: 2,
     feature: false,
     color: { bg: CARD, fg: '#fff', accent: TERM_GREEN }
@@ -151,6 +154,7 @@ export const featuredProjects: FeaturedProject[] = [
     tech: ['Kotlin', 'NestJS', 'PostgreSQL'],
     span: 2,
     feature: false,
+    repoUrl: 'https://github.com/arbitroy/ClothesInventoryDesktop',
     color: { bg: CARD, fg: '#fff', accent: MUTED }
   },
   {
@@ -169,6 +173,7 @@ export const featuredProjects: FeaturedProject[] = [
     span: 3,
     feature: true,
     liveUrl: 'https://whoproducedthis.info/',
+    repoUrl: 'https://github.com/arbitroy/Batch-trace',
     color: { bg: 'linear-gradient(150deg,#5483B3,#3a6494)', fg: INK, accent: INK }
   },
   {
