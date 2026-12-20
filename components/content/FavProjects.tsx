@@ -6,6 +6,23 @@ import { featuredProjects, type FeaturedProject } from '@/data/featuredProjects'
 import ProjectModal from '@/components/ui/ProjectModal';
 import { ArrowDownRightIcon, ArrowUpRightIcon } from '@phosphor-icons/react';
 
+const COUNT_WORDS = [
+  'Zero',
+  'One',
+  'Two',
+  'Three',
+  'Four',
+  'Five',
+  'Six',
+  'Seven',
+  'Eight',
+  'Nine',
+  'Ten'
+];
+
+const projectCountWord =
+  COUNT_WORDS[featuredProjects.length] ?? String(featuredProjects.length);
+
 function ProjectCard({
   project,
   index,
@@ -160,7 +177,7 @@ export default function FavProjects() {
                 letterSpacing: '-1.5px'
               }}
             >
-              Nine things I'm proud of.
+              {projectCountWord} things I'm proud of.
             </h2>
           </div>
           <p className="flex items-center gap-1.5 font-sans text-[14px] text-label self-end pb-1">
